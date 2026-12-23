@@ -21,9 +21,10 @@
 
 ## 使い方
 
-1. Releasesページから最新の `report-cover.sty` をダウンロードし、プロジェクトルートに移動。
+1. [Releases](https://github.com/Samemaru07/report-cover_tex/releases/latest)ページから最新の `report-cover.sty` をダウンロードし、`.tex` ファイルと同じ階層に置く。
+   texmf への配置や Overleaf での使い方は、[導入ガイド](./docs/installation.md)を参照。
     > [!IMPORTANT]
-    > スタイルファイル冒頭の、ドメイン名の変数を書き換えてください。
+    > スタイルファイル冒頭の、ドメイン名の変数を書き換えてください。詳しくは[導入ガイド](./docs/installation.md#4-導入後に必ずやることemailドメインの書き換え)を参照。
 2. プリアンブルに `\usepackage{report-cover}` コマンドを記入し、スタイルファイルを読み込む。
 3. [コマンド一覧](#コマンド一覧)セクションより、`document` 環境内でコマンドに各値を与える。
 4. `\makecover` コマンドを用いて表紙を出力。
@@ -133,9 +134,9 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 .
 ├ report-cover.sty    # 表紙スタイルファイル (本体, これをダウンロードしてください)
 ├ cover.tex           # スタイルファイルを使わず直書きした TeX ファイル (参考用)
-├ assets/
-│   ├ sample.pdf      # コンパイル済みサンプル
-│   └ sample.png      # サンプルのスクリーンショット (README 用)
+├ docs/
+│   └ installation.md # 導入ガイド
+├ assets/             # ドキュメント用画像
 ├ .github/
 │   ├ workflows/
 │   │   ├ ci.yml      # CIを行うワークフローファイル
