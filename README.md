@@ -21,7 +21,7 @@
 
 ## 使い方
 
-1. Releasesページから最新の `report-cover.sty` をダウンロードし、プロジェクトルートに移動。
+1. Releasesページから最新の `report-cover.zip` をダウンロードして展開し、`report-cover.sty` をプロジェクトルートに移動。
     > [!IMPORTANT]
     > スタイルファイル冒頭の、ドメイン名の変数を書き換えてください。
 2. プリアンブルに `\usepackage{report-cover}` コマンドを記入し、スタイルファイルを読み込む。
@@ -127,6 +127,35 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 
 ---
 
+### コマンド補完
+
+各コマンドの引数の説明を、補完候補に表示できます。
+定義ファイルは `.vscode/report-cover.code-snippets` で、[Releases](https://github.com/Samemaru07/report-cover_tex/releases) の zip にも同梱しています。
+なお、この補完定義は Overleaf では利用できません。
+
+#### VS Code (LaTeX Workshop)
+
+`.vscode` フォルダを、VS Code で開くフォルダの直下に置いてください。
+すでに `.vscode` がある場合は、中の `report-cover.code-snippets` をそこに追加してください。
+
+LuaLaTeX でコンパイルに失敗する場合は、`.vscode/settings.json` に次を追加してください。
+
+```json
+{
+    "latex-workshop.latex.recipe.default": "latexmk (lualatex)"
+}
+```
+
+#### Neovim (LuaSnip)
+
+LuaSnip の設定に次を追加してください (パスは配置先に合わせて変更します)。
+
+```lua
+require("luasnip.loaders.from_vscode").load_standalone({
+    path = vim.fn.expand("~/path/to/.vscode/report-cover.code-snippets"),
+})
+```
+
 ## ディレクトリ構造
 
 ```
@@ -134,6 +163,7 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 ├ report-cover.sty    # 表紙スタイルファイル (本体, これをダウンロードしてください)
 ├ cover.tex           # スタイルファイルを使わず直書きした TeX ファイル (参考用)
 ├ assets/
+│   ├ nvim-cmp.png    # 補完の表示例 (README 用)
 │   ├ sample.pdf      # コンパイル済みサンプル
 │   └ sample.png      # サンプルのスクリーンショット (README 用)
 ├ .github/
@@ -142,6 +172,8 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 │   │   └ cd.yml      # CDを行うワークフローファイル
 │   ├ release.yml     # リリースノートのひな形
 │   └ test_*.tex      # CIに用いるテストコード
+├ .vscode/
+│   └ report-cover.code-snippets  # コマンド補完の定義
 ├ LICENSE
 └ README.md
 ```
@@ -185,6 +217,13 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 
 `\exdates` の温度・湿度が抜けている場合や、日付・数値の形式が誤っている場合に、コンパイル時の警告として通知されます。
 温度・湿度を意図的に空欄にしたい場合（`YYYYMMDD//湿度` のようにスラッシュだけ残す形）はコンパイルが問題なく通るため、未計測の回にも対応できます。
+
+### エディタの補完で引数をチェック
+
+VS Code や Neovim では、補完候補に各コマンドの引数の説明が表示されます。
+導入方法は[コマンド補完](#コマンド補完)を参照してください。
+
+![nvim-cmp](./assets/nvim-cmp.png)
 
 ### LuaLaTeX / upLaTeX / XeLaTeX に対応
 

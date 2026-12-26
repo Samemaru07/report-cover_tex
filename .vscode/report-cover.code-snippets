@@ -1,0 +1,68 @@
+{
+  "exnumber": {
+    "scope": "latex,tex",
+    "prefix": "\\exnumber",
+    "body": "\\\\exnumber{${1:番号}}",
+    "description": "実験題目番号。引数: 番号（数字のみ）"
+  },
+  "extitle": {
+    "scope": "latex,tex",
+    "prefix": "\\extitle",
+    "body": "\\\\extitle{${1:題目名}}",
+    "description": "実験題目名。引数: 題目名（\\\\ で改行可能）"
+  },
+  "teachers": {
+    "scope": "latex,tex",
+    "prefix": "\\teachers",
+    "body": "\\\\teachers{${1:教員名1}, ${2:教員名2}}",
+    "description": "実験担当教員名。引数: カンマ区切り（複数人可）"
+  },
+  "deadlinedate": {
+    "scope": "latex,tex",
+    "prefix": "\\deadlinedate",
+    "body": "\\\\deadlinedate{${1:YYYYMMDD}}",
+    "description": "提出締切日。引数: 西暦8桁"
+  },
+  "submitdate": {
+    "scope": "latex,tex",
+    "prefix": "\\submitdate",
+    "body": "\\\\submitdate{${1:YYYYMMDD}}",
+    "description": "提出日。引数: 西暦8桁"
+  },
+  "resubmitdate": {
+    "scope": "latex,tex",
+    "prefix": "\\resubmitdate",
+    "body": "\\\\resubmitdate{${1:YYYYMMDD}}",
+    "description": "再提出日。引数: 西暦8桁（空欄可）"
+  },
+  "exdates": {
+    "scope": "latex,tex",
+    "prefix": "\\exdates",
+    "body": "\\\\exdates{${1:YYYYMMDD}/${2:温度}/${3:湿度}}",
+    "description": "実験実施日。引数: 日付/温度/湿度 をカンマ区切り（最大8回分）"
+  },
+  "reporterclass": {
+    "scope": "latex,tex",
+    "prefix": "\\reporterclass",
+    "body": "\\\\reporterclass{${1:学年}}{${2:番号}}{${3:班}}",
+    "description": "報告者の学年・番号・班。引数: {学年}{番号}{班}"
+  },
+  "reportername": {
+    "scope": "latex,tex",
+    "prefix": "\\reportername",
+    "body": "\\\\reportername{${1:ユーザ名}}{${2:氏名}}",
+    "description": "報告者。引数: {Emailのユーザ名（ドメイン不要）}{氏名}"
+  },
+  "partnernames": {
+    "scope": "latex,tex",
+    "prefix": "\\partnernames",
+    "body": "\\\\partnernames{${1:氏名1}, ${2:氏名2}, ${3:氏名3}}",
+    "description": "共同実験者氏名。引数: カンマ区切り（最大3名）"
+  },
+  "makecover": {
+    "scope": "latex,tex",
+    "prefix": "\\makecover",
+    "body": "\\\\makecover",
+    "description": "表紙を出力。引数なし"
+  }
+}

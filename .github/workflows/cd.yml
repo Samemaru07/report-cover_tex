@@ -36,7 +36,10 @@ jobs:
                       echo "EOF"
                   } >> "$GITHUB_OUTPUT"
 
-            # 3. 自動生成ノートを上、固定の説明文を下に配置してDraftを作成し、report-cover.sty を添付
+            # 3. 配布用のzipを作成(フォルダ構成を保持)
+            - name: Create distribution archive
+              run: zip report-cover.zip report-cover.sty .vscode/report-cover.code-snippets
+            # 4. 自動生成ノートを上、固定の説明文を下に配置してDraftを作成し、report-cover.sty を添付
             - name: Create GitHub Release Draft
               uses: softprops/action-gh-release@v2
               with:
@@ -61,6 +64,7 @@ jobs:
                       - 📧 **報告者氏名のEmailのドメイン名はプレースホルダーとなっています。** 冒頭の該当する変数を環境に合わせて書き換えてください。
                       - 📑 **upLaTeX で js 系クラスを使用する場合：** `nomag` オプションが必要です。
                       - 🛠️ **XeLaTeX で bxjs 系クラスを使用する場合：** `\geometry` に `reset` オプションが必要です。
+                      - 📦 **VS Code でコマンド補完を使う場合：** zip 内の `.vscode` フォルダを、VS Code で開くフォルダの直下に置いてください (すでに `.vscode` がある場合は、中の `report-cover.code-snippets` をそこに追加してください)。
                   files: |
-                      report-cover.sty
+                    report-cover.zip
 
