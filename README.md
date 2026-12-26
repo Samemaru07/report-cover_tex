@@ -21,9 +21,10 @@
 
 ## 使い方
 
-1. Releasesページから最新の `report-cover.zip` をダウンロードして展開し、`report-cover.sty` をプロジェクトルートに移動。
+1. [Releases](https://github.com/Samemaru07/report-cover_tex/releases/latest)ページから最新の `report-cover.zip` をダウンロードして展開し、`report-cover.sty` を `.tex` ファイルと同じ階層に置く。
+   texmf への配置や Overleaf での使い方は、[導入ガイド](./docs/installation.md)を参照。
     > [!IMPORTANT]
-    > スタイルファイル冒頭の、ドメイン名の変数を書き換えてください。
+    > スタイルファイル冒頭の、ドメイン名の変数を書き換えてください。詳しくは[導入ガイド](./docs/installation.md#4-導入後に必ずやることemailドメインの書き換え)を参照。
 2. プリアンブルに `\usepackage{report-cover}` コマンドを記入し、スタイルファイルを読み込む。
 3. [コマンド一覧](#コマンド一覧)セクションより、`document` 環境内でコマンドに各値を与える。
 4. `\makecover` コマンドを用いて表紙を出力。
@@ -160,10 +161,13 @@ require("luasnip.loaders.from_vscode").load_standalone({
 
 ```
 .
-├ report-cover.sty    # 表紙スタイルファイル (本体, これをダウンロードしてください)
+├ report-cover.sty    # 表紙スタイルファイル (本体, Releases の zip に同梱)
 ├ cover.tex           # スタイルファイルを使わず直書きした TeX ファイル (参考用)
+├ docs/
+│   └ installation.md # 導入ガイド
 ├ assets/
 │   ├ nvim-cmp.png    # 補完の表示例 (README 用)
+│   ├ overleaf-demo.png # Overleaf での動作確認 (docs 用)
 │   ├ sample.pdf      # コンパイル済みサンプル
 │   └ sample.png      # サンプルのスクリーンショット (README 用)
 ├ .github/
@@ -218,7 +222,7 @@ require("luasnip.loaders.from_vscode").load_standalone({
 `\exdates` の温度・湿度が抜けている場合や、日付・数値の形式が誤っている場合に、コンパイル時の警告として通知されます。
 温度・湿度を意図的に空欄にしたい場合（`YYYYMMDD//湿度` のようにスラッシュだけ残す形）はコンパイルが問題なく通るため、未計測の回にも対応できます。
 
-### エディタの補完で引数をチェック
+### エディタの補完で引数の説明を表示
 
 VS Code や Neovim では、補完候補に各コマンドの引数の説明が表示されます。
 導入方法は[コマンド補完](#コマンド補完)を参照してください。
