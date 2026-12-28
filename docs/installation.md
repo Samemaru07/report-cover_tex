@@ -75,7 +75,7 @@
 | :------: | :----------------------------------------------------------------------------------------: |
 | LuaLaTeX |                                    Overleaf で確認済み                                     |
 | XeLaTeX  | Overleaf で確認済み（`bxjsreport`を使用。詳細は[README](../README.md#エンジン別の注意点)） |
-| upLaTeX  |                            CI で確認済み（Overleaf では未確認）                            |
+| upLaTeX  |  CI で確認済み（Overleaf では追加設定が必要。詳細は [engines.md](./engines.md#4.upLaTeX)   |
 
 ![overleaf](../assets/overleaf-demo.png)
 
