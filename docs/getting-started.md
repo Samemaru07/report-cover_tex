@@ -234,7 +234,7 @@ Wordとの違いは次のとおりです。
 
     > [!NOTE]
     > この設定は、すべての `.tex` ファイルを LuaLaTeX でコンパイルします。
-    > upLaTeX や XeLaTeX を使う場合は、[README](../README.md#エンジン別の注意点)を参照してください。
+    > upLaTeX や XeLaTeX を使う場合は、[engines.md](./engines.md)を参照してください。
 
 5. `report-cover.sty` を配置する（配置方法は[installation.md](./installation.md)を参照）
 6. `.tex` ファイルを開き、`:VimtexCompile` もしくは `<localleader>ll` でコンパイルする。
@@ -256,4 +256,4 @@ Wordとの違いは次のとおりです。
 ### コマンド補完
 
 Neovim では、各コマンドの引数の説明が補完候補に表示されます。
-導入方法は [README](../README.md#neovim-luasnip) にあります。
+導入方法は [completion.md](./completion.md#2-neovimluasnip) にあります。
