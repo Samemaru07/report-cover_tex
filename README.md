@@ -1,6 +1,6 @@
-<h1 align="center"> 電子情報工学実験 レポートの TeX 版表紙</h1>
+<h1 align="center"> 電子情報工学実験 レポートの $\TeX$ 版表紙</h1>
 
-<h3 align="center"><strong>電子情報工学実験のレポート表紙の TeX 版スタイルファイルが遂に実装</strong></h3>
+<h3 align="center"><strong>電子情報工学実験のレポート表紙の $\TeX$ 版スタイルファイルが遂に実装</strong></h3>
 
 <div align="center">
 
@@ -39,7 +39,7 @@
 | :----------------------------------------: | :-----------------------------------------------------------------: |
 | [はじめてのTeX](./docs/getting-started.md) |      $\TeX$ が初めての方向け。Overleaf で最初の表紙を出すまで       |
 |    [導入ガイド](./docs/installation.md)    |   `.sty` の配置方法・ドメイン名の書き換え・更新・アンインストール   |
-|  [エンジン別の注意点](./docs/engines.md)   | LuaLaTeX・upLaTeX・XeLaTeX ごとのクラス・オプション・コンパイル方法 |
+|  [エンジン別の注意点](./docs/engines.md)   | $\text{Lua}\LaTeX$・$\text{up}\LaTeX$・$\text{Xe}\LaTeX$ ごとのクラス・オプション・コンパイル方法 |
 |    [コマンド補完](./docs/completion.md)    |       VS Code・Neovim で、引数の説明を補完候補に表示する設定        |
 
 ### コマンド一覧
@@ -127,7 +127,7 @@
 ### 実験題目名が長くても自動でフォントサイズを調整
 
 実験題目名が長い場合、指定の枠から文字がはみ出さないよう、自動的にフォントサイズが縮小されます。
-文字数に応じて3段階 (通常・14pt・11pt) に切り替わり、LuaLaTeX・upLaTeX・XeLaTeXの3エンジンで常に同じ表示になります。
+文字数に応じて3段階 (通常・14pt・11pt) に切り替わり、$\text{Lua}\LaTeX$・$\text{up}\LaTeX$・$\text{Xe}\LaTeX$の3エンジンで常に同じ表示になります。
 
 ### 本文と表紙が完全に独立
 
@@ -148,7 +148,7 @@
 VS Code や Neovim では、補完候補に各コマンドの引数の説明が表示されます。
 導入方法は[コマンド補完](./docs/completion.md)を参照してください。
 
-### LuaLaTeX / upLaTeX / XeLaTeX に対応
+### $\text{Lua}\LaTeX$ / $\text{up}\LaTeX$ / $\text{Xe}\LaTeX$ に対応
 
 主要な日本語 $\TeX$ エンジン3種に対応しています。
 

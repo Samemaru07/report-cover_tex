@@ -22,10 +22,10 @@ Wordとの違いは次のとおりです。
 
 - **ドキュメントクラス**：「どんな種類の文書を作るか」を決めるための設計図。
   実験レポートなら、基本的に `ltjsarticle` （節・項・目）で十分かと。
-- **コマンド**：LaTeX が「今、何を書いている状態か」を区別する内部ルールのこと。
+- **コマンド**：$\LaTeX$ が「今、何を書いている状態か」を区別する内部ルールのこと。
   例：節の見出しは `section`コマンド（`\section{<節名>}`）
 - **プリアンブル**：本文を書く前の余白等の設定を記述するブロックを、**プリアンブル** と呼びます。
-- **パッケージ**：LaTeX に標準では入っていない機能・コマンドを追加するための拡張部品のこと。
+- **パッケージ**：$\LaTeX$ に標準では入っていない機能・コマンドを追加するための拡張部品のこと。
   プリアンブルに、`\usepackage{<パッケージ名>}` と記述する。
 - **○○環境**：$\TeX$ では、地の文と「図」や「表」・「数式」をそれぞれブロックに分けて記述します。
   その区切りのことを、**<コマンド名>環境** と呼びます。
@@ -38,7 +38,7 @@ Wordとの違いは次のとおりです。
 
 |                          |      Overleaf      |           ローカル環境            |
 | :----------------------: | :----------------: | :-------------------------------: |
-|           準備           | アカウント登録のみ | TeX Live とエディタのインストール |
+|           準備           | アカウント登録のみ | $\TeX$ Live とエディタのインストール |
 | コマンド補完（説明表示） |        不可        |       可（VSCode・Neovim）        |
 
 慣れてきたら、[5. ローカル環境に移行する](#5-ローカル環境に移行する)に進んでください。
@@ -51,7 +51,7 @@ Wordとの違いは次のとおりです。
 2. [Releases](https://github.com/Samemaru07/report-cover_tex/releases/latest)から `report-cover.zip` をダウンロードして展開し、中の `report-cover.sty` をプロジェクトにアップロードする（`+` → Upload）。
 3. アップロードした `report-cover.sty` を開き、冒頭のドメイン名を書き換える。
    （詳しくは[installation.md](./installation.md#4-導入後に必ずやることemailドメインの書き換え)を参照）
-4. コンパイラをLuaLaTeXに設定する（File → Settings → Compiler → CompilerをLuaLaTeXに変更）。
+4. コンパイラを$\text{Lua}\LaTeX$に設定する（File → Settings → Compiler → Compilerを$\text{Lua}\LaTeX$に変更）。
     > [!IMPORTANT]
     > 既定のコンパイラのままでは、下のサンプルはエラーになります。必ず変更してください。
 5. `main.tex` の中身を、以下のコードに置き換える。
@@ -233,8 +233,8 @@ Wordとの違いは次のとおりです。
     ```
 
     > [!NOTE]
-    > この設定は、すべての `.tex` ファイルを LuaLaTeX でコンパイルします。
-    > upLaTeX や XeLaTeX を使う場合は、[engines.md](./engines.md)を参照してください。
+    > この設定は、すべての `.tex` ファイルを $\text{Lua}\LaTeX$ でコンパイルします。
+    > $\text{up}\LaTeX$ や $\text{Xe}\LaTeX$ を使う場合は、[engines.md](./engines.md)を参照してください。
 
 5. `report-cover.sty` を配置する（配置方法は[installation.md](./installation.md)を参照）
 6. `.tex` ファイルを開き、`:VimtexCompile` もしくは `<localleader>ll` でコンパイルする。

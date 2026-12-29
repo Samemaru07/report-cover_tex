@@ -1,32 +1,32 @@
 ## 0. はじめに
 
-このスタイルファイルは、LuaLaTeX・upLaTeX・XeLaTeX の3つのエンジンに対応しています。
+このスタイルファイルは、$\text{Lua}\LaTeX$・$\text{up}\LaTeX$・$\text{Xe}\LaTeX$ の3つのエンジンに対応しています。
 このドキュメントでは、エンジンごとのコンパイル方法と注意点をまとめます。
 
 > [!IMPORTANT]
-> **upLaTeX, XeLaTeX は、普段はLuaLaTeXを使っている環境で、エンジンを切り替えて動作確認をしています。**
+> **$\text{up}\LaTeX$, $\text{Xe}\LaTeX$ は、普段は$\text{Lua}\LaTeX$を使っている環境で、エンジンを切り替えて動作確認をしています。**
 > 記述している警告が出るかもしれないし、出ないかもしれないです。また、このドキュメントにない警告が出るかもしれないし、出ないかもしれないです。
 
 ## 1. 対応エンジン一覧
 
 | エンジン |       対応するクラス        | `nomag` |        動作確認        |
 | :------: | :-------------------------: | :-----: | :--------------------: |
-| LuaLaTeX | `ltjsarticle`・`ltjsreport` |  不要   | Overleaf・CI・私の環境 |
-| upLaTeX  |   `jsarticle`・`jsreport`   |  必要   |           CI           |
-| XeLaTeX  | `bxjsarticle`・`bxjsreport` |  必要   |      Overleaf・CI      |
+| $\text{Lua}\LaTeX$ | `ltjsarticle`・`ltjsreport` |  不要   | Overleaf・CI・私の環境 |
+| $\text{up}\LaTeX$  |   `jsarticle`・`jsreport`   |  必要   |           CI           |
+| $\text{Xe}\LaTeX$  | `bxjsarticle`・`bxjsreport` |  必要   |      Overleaf・CI      |
 
 > nomag オプションとは、JS クラス系で、文字サイズ変更時に「10pt基準の組版全体を倍率（`\mag`）で拡大・縮小する仕組み」を無効化し、指定サイズそのままの寸法で計算させるオプションのこと。
-> LuaLaTeX 用の `ltjsarticle`・`ltjsreport` は、もともと `\mag` を使わないため、指定は不要です。
+> $\text{Lua}\LaTeX$ 用の `ltjsarticle`・`ltjsreport` は、もともと `\mag` を使わないため、指定は不要です。
 
 ## 2. エンジンの選び方
 
 |              状況              |   推奨   |
 | :----------------------------: | :------: |
-| 特にこだわりがない・初めて使う | LuaLaTeX |
-|  すでに upLaTeX の環境がある   | upLaTeX  |
-|  すでに XeLaTeX の環境がある   | XeLaTeX  |
+| 特にこだわりがない・初めて使う | $\text{Lua}\LaTeX$ |
+|  すでに $\text{up}\LaTeX$ の環境がある   | $\text{up}\LaTeX$  |
+|  すでに $\text{Xe}\LaTeX$ の環境がある   | $\text{Xe}\LaTeX$  |
 
-## 3. LuaLaTeX
+## 3. $\text{Lua}\LaTeX$
 
 ### プリアンブル
 
@@ -48,9 +48,9 @@ lualatex main.tex
 
 ### 備考
 
-- Overleafでは、Menu から Compiler を LuaLaTeX に設定します。
+- Overleafでは、Menu から Compiler を $\text{Lua}\LaTeX$ に設定します。
 
-## 4. upLaTeX
+## 4. $\text{up}\LaTeX$
 
 ### プリアンブル
 
@@ -66,7 +66,7 @@ lualatex main.tex
 
 ### コンパイル
 
-upLaTeXは DVI ファイルを出力するため、PDF にするには `dvipdfmx` の実行が必要です。
+$\text{up}\LaTeX$は DVI ファイルを出力するため、PDF にするには `dvipdfmx` の実行が必要です。
 
 ```bash
 uplatex main.tex
@@ -85,11 +85,11 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 
 ### 備考
 
-- Overleaf の Compiler の選択肢に upLaTeX はありません。
+- Overleaf の Compiler の選択肢に $\text{up}\LaTeX$ はありません。
   Overleaf で使う場合は、`latexmkrc` による追加設定が必要です。
   設定方法は、[Overleaf の公式ヘルプ](https://www.overleaf.com/learn/latex/Japanese#The_pTeX_engine)を参照してください。
 
-## 5. XeLaTeX
+## 5. $\text{Xe}\LaTeX$
 
 ### プリアンブル
 
@@ -126,7 +126,7 @@ Package xeCJK Warning: Unknown CJK family `\CJKttdefault' is being ignored. Try 
 
 ### 備考
 
-- Overleaf では、Menu から Compiler を XeLaTeX に設定します。
+- Overleaf では、Menu から Compiler を $\text{Xe}\LaTeX$ に設定します。
 - 上のプリアンブルは、Overleaf でコンパイルできることを確認したものです。
 
 ## 6. フォントについて
