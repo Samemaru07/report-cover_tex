@@ -1,6 +1,6 @@
-<h1 align="center"> 電子情報工学実験 レポートの TeX 版表紙</h1>
+<h1 align="center"> 電子情報工学実験 レポートの $\TeX$ 版表紙</h1>
 
-<h3 align="center"><strong>電子情報工学実験のレポート表紙の TeX 版スタイルファイルが遂に実装</strong></h3>
+<h3 align="center"><strong>電子情報工学実験のレポート表紙の $\TeX$ 版スタイルファイルが遂に実装</strong></h3>
 
 <div align="center">
 
@@ -14,63 +14,38 @@
 </div>
 
 <div align="center">
-コマンドに引数を渡すだけで指定書式に準拠した美しい表紙を生成でき、出力後は余白・フォント設定が自動でリセットされるため、本文はそのまま同じファイルに書き続けられます。
+コマンドに引数を渡すだけで、指定書式に準拠した美しい表紙を生成できます。
 </div>
 
 ---
 
 ## 使い方
 
-1. Releasesページから最新の `report-cover.zip` をダウンロードして展開し、`report-cover.sty` をプロジェクトルートに移動。
+1. [Releases](https://github.com/Samemaru07/report-cover_tex/releases) ページから最新の `report-cover.zip` をダウンロードして展開し、`report-cover.sty` を `.tex` ファイルと同じ階層に置く。
     > [!IMPORTANT]
     > スタイルファイル冒頭の、ドメイン名の変数を書き換えてください。
+    > 詳しくは[導入ガイド](./docs/installation.md#4-導入後に必ずやることemailドメインの書き換え)を参照。
 2. プリアンブルに `\usepackage{report-cover}` コマンドを記入し、スタイルファイルを読み込む。
 3. [コマンド一覧](#コマンド一覧)セクションより、`document` 環境内でコマンドに各値を与える。
 4. `\makecover` コマンドを用いて表紙を出力。
 
-### エンジン別の注意点
-
+> [!NOTE]
 > 本スタイルファイルは、更新が行われる可能性があります。
 > お手数ですが、定期的にこのリポジトリを確認してください。
 
-<details>
-<summary><strong>upLaTeX</strong></summary>
+### ドキュメント
 
-- js 系クラス (`jsarticle`, `jsreport` 等) を使用する場合、`nomag` オプションが必要です。
-
-```tex
-\documentclass[a4paper, 11pt, nomag]{jsarticle}
-```
-
-- `jsarticle.cls` 内部処理に起因する以下の警告が出ますが、出力への影響はありません。
-
-```
-LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <9.59998> not available size <10> substituted
-LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occurred.
-```
-
-</details>
-
-<details>
-<summary><strong>XeLaTeX</strong></summary>
-
-- bxjs 系クラス (`bxjsarticle`, `bxjsreport` 等) を使用する場合、`nomag` オプションが必要です。
-
-```tex
-    \documentclass[a4paper, 11pt, nomag]{bxjsarticle}
-```
-
-- bxjs 系クラスを使用する場合、`\geometry` に `reset` オプションが必要です。
-
-```tex
-    \geometry{reset, top=25mm, bottom=25mm, left=25mm, right=25mm}
-```
-
-</details>
+|                ドキュメント                |                                内容                                 |
+| :----------------------------------------: | :-----------------------------------------------------------------: |
+| [はじめてのTeX](./docs/getting-started.md) |      $\TeX$ が初めての方向け。Overleaf で最初の表紙を出すまで       |
+|    [導入ガイド](./docs/installation.md)    |   `.sty` の配置方法・ドメイン名の書き換え・更新・アンインストール   |
+|  [エンジン別の注意点](./docs/engines.md)   | $\text{Lua}\LaTeX$・$\text{up}\LaTeX$・$\text{Xe}\LaTeX$ ごとのクラス・オプション・コンパイル方法 |
+|    [コマンド補完](./docs/completion.md)    |       VS Code・Neovim で、引数の説明を補完候補に表示する設定        |
 
 ### コマンド一覧
 
 未入力の場合は空欄として出力されます。
+以下のコマンドは、`\makecover` より前に書いてください。
 
 |          項目          |               コマンド               |                                                    引数                                                    | 備考                                                                                                                                                                                                                                               |
 | :--------------------: | :----------------------------------: | :--------------------------------------------------------------------------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,6 +59,12 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 | 報告者の学年・番号・班 |     `\reporterclass{年}{番}{班}`     |                                            学年, 番号, 班を指定                                            |                                                                                                                                                                                                                                                    |
 |  報告者の Email・氏名  |   `\reportername{ユーザ名}{氏名}`    |                           第1引数にメールアドレスのユーザ名, 第2引数に氏名を入力                           | ドメイン名は不要です。姓名間の空白も反映されます。                                                                                                                                                                                                 |
 |     共同実験者氏名     | `\partnernames{氏名1, 氏名2, 氏名3}` |                        共同実験者の氏名をカンマ区切りで指定する。最大3名まで対応。                         | 姓名間の空白も反映されます。                                                                                                                                                                                                                       |
+
+### 表紙の出力
+
+表紙は、`\makecover` コマンドで出力します（引数なし）
+上のコマンドで各値を与えた後に書いてください。
+出力後は、表紙の次のページが1ページ目になります。
 
 ### 最小構成の例
 
@@ -127,59 +108,6 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 
 ---
 
-### コマンド補完
-
-各コマンドの引数の説明を、補完候補に表示できます。
-定義ファイルは `.vscode/report-cover.code-snippets` で、[Releases](https://github.com/Samemaru07/report-cover_tex/releases) の zip にも同梱しています。
-なお、この補完定義は Overleaf では利用できません。
-
-#### VS Code (LaTeX Workshop)
-
-`.vscode` フォルダを、VS Code で開くフォルダの直下に置いてください。
-すでに `.vscode` がある場合は、中の `report-cover.code-snippets` をそこに追加してください。
-
-LuaLaTeX でコンパイルに失敗する場合は、`.vscode/settings.json` に次を追加してください。
-
-```json
-{
-    "latex-workshop.latex.recipe.default": "latexmk (lualatex)"
-}
-```
-
-#### Neovim (LuaSnip)
-
-LuaSnip の設定に次を追加してください (パスは配置先に合わせて変更します)。
-
-```lua
-require("luasnip.loaders.from_vscode").load_standalone({
-    path = vim.fn.expand("~/path/to/.vscode/report-cover.code-snippets"),
-})
-```
-
-## ディレクトリ構造
-
-```
-.
-├ report-cover.sty    # 表紙スタイルファイル (本体, これをダウンロードしてください)
-├ cover.tex           # スタイルファイルを使わず直書きした TeX ファイル (参考用)
-├ assets/
-│   ├ nvim-cmp.png    # 補完の表示例 (README 用)
-│   ├ sample.pdf      # コンパイル済みサンプル
-│   └ sample.png      # サンプルのスクリーンショット (README 用)
-├ .github/
-│   ├ workflows/
-│   │   ├ ci.yml      # CIを行うワークフローファイル
-│   │   └ cd.yml      # CDを行うワークフローファイル
-│   ├ release.yml     # リリースノートのひな形
-│   └ test_*.tex      # CIに用いるテストコード
-├ .vscode/
-│   └ report-cover.code-snippets  # コマンド補完の定義
-├ LICENSE
-└ README.md
-```
-
----
-
 ## 特徴
 
 ### コマンドだけで、表紙が完成
@@ -191,17 +119,15 @@ require("luasnip.loaders.from_vscode").load_standalone({
 
 某 Office ソフトでは、年月日を入力したら、レイアウトが崩れて直すのが大変ですよね。
 「年」「月」「日」の漢字を基準に列が揃うため、1桁の月・日でも表示が崩れません。
-また、日付が未入力の場合は自動で空欄として出力されます。
 
 ### 担当教員名が複数人でも対応
 
-`\teachers{}` にカンマ区切りで複数の教員名を入力できます。
-複数人の場合、「教員」の文字を基準に縦揃えで整形されます。
+`\teachers{}` にカンマ区切りで複数の教員名を入力でき、「教員」の文字を基準に縦揃えで整形されます。
 
 ### 実験題目名が長くても自動でフォントサイズを調整
 
 実験題目名が長い場合、指定の枠から文字がはみ出さないよう、自動的にフォントサイズが縮小されます。
-文字数に応じて3段階 (通常・14pt・11pt) に切り替わり、LuaLaTeX・upLaTeX・XeLaTeXの3エンジンで常に同じ表示になります。
+文字数に応じて3段階 (通常・14pt・11pt) に切り替わり、$\text{Lua}\LaTeX$・$\text{up}\LaTeX$・$\text{Xe}\LaTeX$の3エンジンで常に同じ表示になります。
 
 ### 本文と表紙が完全に独立
 
@@ -210,22 +136,19 @@ require("luasnip.loaders.from_vscode").load_standalone({
 
 ### 提出日は未入力なら自動補完
 
-`\submitdate{}` に何も値を渡さなかった場合、自動でコンパイル日が入力されます。
-わざわざ日付を入力する手間を省けます。
+`\submitdate{}` が未入力なら、コンパイル日が自動で入力されます。
 
 ### 入力ミスを自動で検知
 
-`\exdates` の温度・湿度が抜けている場合や、日付・数値の形式が誤っている場合に、コンパイル時の警告として通知されます。
-温度・湿度を意図的に空欄にしたい場合（`YYYYMMDD//湿度` のようにスラッシュだけ残す形）はコンパイルが問題なく通るため、未計測の回にも対応できます。
+`\exdates` の温度・湿度の抜けや、日付・数値の形式の誤りを、コンパイル時の警告で通知します。
+意図的に未計測の回にも対応しています。
 
-### エディタの補完で引数をチェック
+### エディタの補完で引数の説明を表示
 
 VS Code や Neovim では、補完候補に各コマンドの引数の説明が表示されます。
-導入方法は[コマンド補完](#コマンド補完)を参照してください。
+導入方法は[コマンド補完](./docs/completion.md)を参照してください。
 
-![nvim-cmp](./assets/nvim-cmp.png)
-
-### LuaLaTeX / upLaTeX / XeLaTeX に対応
+### $\text{Lua}\LaTeX$ / $\text{up}\LaTeX$ / $\text{Xe}\LaTeX$ に対応
 
 主要な日本語 $\TeX$ エンジン3種に対応しています。
 
