@@ -52,8 +52,10 @@ Wordとの違いは次のとおりです。
 3. アップロードした `report-cover.sty` を開き、冒頭のドメイン名を書き換える。
    （詳しくは[installation.md](./installation.md#4-導入後に必ずやることemailドメインの書き換え)を参照）
 4. コンパイラをLuaLaTeXに設定する（File → Settings → Compiler → CompilerをLuaLaTeXに変更）。
-    > [!IMPORTANT]
-    > 既定のコンパイラのままでは、下のサンプルはエラーになります。必ず変更してください。
+
+> [!IMPORTANT]
+> 既定のコンパイラのままでは、下のサンプルはエラーになります。必ず変更してください。
+
 5. `main.tex` の中身を、以下のコードに置き換える。
 6. 保存する（デフォルトでは `Ctrl + s`）。
    デフォルトでは、自動でRecompileされます。
@@ -232,9 +234,9 @@ Wordとの違いは次のとおりです。
     }
     ```
 
-    > [!NOTE]
-    > この設定は、すべての `.tex` ファイルを LuaLaTeX でコンパイルします。
-    > upLaTeX や XeLaTeX を使う場合は、[engines.md](./engines.md)を参照してください。
+> [!NOTE]
+> この設定は、すべての `.tex` ファイルを LuaLaTeX でコンパイルします。
+> upLaTeX や XeLaTeX を使う場合は、[engines.md](./engines.md)を参照してください。
 
 5. `report-cover.sty` を配置する（配置方法は[installation.md](./installation.md)を参照）
 6. `.tex` ファイルを開き、`:VimtexCompile` もしくは `<localleader>ll` でコンパイルする。
