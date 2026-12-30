@@ -74,7 +74,7 @@
 | エンジン |                                          状況                                           |
 | :------: | :-------------------------------------------------------------------------------------: |
 | LuaLaTeX |                                   Overleaf で確認済み                                   |
-| upLaTeX  | CI で確認済み（Overleaf では追加設定が必要。詳細は [engines.md](./engines.md#4-uplatex) |
+| upLaTeX  | CI で確認済み（Overleaf では追加設定が必要。詳細は [engines.md](./engines.md#4-uplatex)） |
 | XeLaTeX  |  Overleaf で確認済み（`bxjsreport`を使用。詳細は[engines.md](./engines.md#5-xelatex)）  |
 
 ![overleaf](../assets/overleaf-demo.png)
