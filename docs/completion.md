@@ -4,12 +4,12 @@
 定義ファイルは、`.vscode/report-cover.code-snippets` で、[Releases](https://github.com/Samemaru07/report-cover_tex/releases/latest) の zip にも同梱しています。
 なお、この補完定義は Overleaf では利用できません。
 
-## 1. VS Code（$\LaTeX$ Workshop）
+## 1. VS Code（LaTeX Workshop）
 
 `.vscode` ディレクトリを、VS Code で開くディレクトリの直下に置いてください。
 すでに `.vscode` がある場合は、中の `report-cover.code-snippets` をそこに追加してください。
 
-$\text{Lua}\LaTeX$ でコンパイルに失敗する場合は、`.vscode/settings.json` に次を追加してください。
+LuaLaTeX でコンパイルに失敗する場合は、`.vscode/settings.json` に次を追加してください。
 
 ```json
 {
