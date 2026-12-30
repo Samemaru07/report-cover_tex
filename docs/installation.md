@@ -6,7 +6,7 @@
 
 |                   状況                    |                          推奨                          |
 | :---------------------------------------: | :----------------------------------------------------: |
-| 1つのレポートだけ書く・初めて$\TeX$を使う | [1. 同じディレクトリに置く](#1-同じディレクトリに置く) |
+| 1つのレポートだけ書く・初めてTeXを使う | [1. 同じディレクトリに置く](#1-同じディレクトリに置く) |
 |   実験ごとにフォルダを分けて何度も使う    |            [2. texmfに置く](#2-texmfに置く)            |
 |            環境構築なしで試す             |               [3. Overleaf](#3-overleaf)               |
 
@@ -33,7 +33,7 @@
 ## 2. texmfに置く
 
 > TEXMFとは？\
-> $\TeX$ / $\LaTeX$で使うパッケージやフォント・ドキュメントなどを種類ごとに整理して保管するための専用フォルダ・ルールです。
+> TeX / LaTeXで使うパッケージやフォント・ドキュメントなどを種類ごとに整理して保管するための専用フォルダ・ルールです。
 
 **おすすめの方法です。** 一度置けば、どのプロジェクトからでも`\usepackage{report-cover}`だけで読み込めます。
 
@@ -45,7 +45,7 @@
     kpsewhich -var-value TEXMFHOME
     ```
 
-    > `kpsewhich`コマンドは、$\TeX$ Liveに付属しています。
+    > `kpsewhich`コマンドは、TeX Liveに付属しています。
 
     コマンドの出力が`TEXMFHOME`のパスです。以降、このパスを`<TEXMFHOME>`と表記します。
 
@@ -66,16 +66,16 @@
 ## 3. Overleaf
 
 1. プロジェクトを作成し、`report-cover.zip`を展開して取り出した`report-cover.sty`をアップロードする
-2. コンパイラを $\text{Lua}\LaTeX$ に設定する（Menu → Settings → Compiler）
+2. コンパイラを LuaLaTeX に設定する（Menu → Settings → Compiler）
 3. 最小構成の例を`main.tex`に貼ってコンパイルする
 
 動作確認状況は以下のとおりです。
 
 | エンジン |                                          状況                                           |
 | :------: | :-------------------------------------------------------------------------------------: |
-| $\text{Lua}\LaTeX$ |                                   Overleaf で確認済み                                   |
-| $\text{up}\LaTeX$  | CI で確認済み（Overleaf では追加設定が必要。詳細は [engines.md](./engines.md#4-uplatex) |
-| $\text{Xe}\LaTeX$  |  Overleaf で確認済み（`bxjsreport`を使用。詳細は[engines.md](./engines.md#5-xelatex)）  |
+| LuaLaTeX |                                   Overleaf で確認済み                                   |
+| upLaTeX  | CI で確認済み（Overleaf では追加設定が必要。詳細は [engines.md](./engines.md#4-uplatex)） |
+| XeLaTeX  |  Overleaf で確認済み（`bxjsreport`を使用。詳細は[engines.md](./engines.md#5-xelatex)）  |
 
 ![overleaf](../assets/overleaf-demo.png)
 

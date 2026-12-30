@@ -1,6 +1,6 @@
-<h1 align="center"> 電子情報工学実験 レポートの $\TeX$ 版表紙</h1>
+<h1 align="center"> 電子情報工学実験 レポートの TeX 版表紙</h1>
 
-<h3 align="center"><strong>電子情報工学実験のレポート表紙の $\TeX$ 版スタイルファイルが遂に実装</strong></h3>
+<h3 align="center"><strong>電子情報工学実験のレポート表紙の TeX 版スタイルファイルが遂に実装</strong></h3>
 
 <div align="center">
 
@@ -22,9 +22,11 @@
 ## 使い方
 
 1. [Releases](https://github.com/Samemaru07/report-cover_tex/releases) ページから最新の `report-cover.zip` をダウンロードして展開し、`report-cover.sty` を `.tex` ファイルと同じ階層に置く。
-    > [!IMPORTANT]
-    > スタイルファイル冒頭の、ドメイン名の変数を書き換えてください。
-    > 詳しくは[導入ガイド](./docs/installation.md#4-導入後に必ずやることemailドメインの書き換え)を参照。
+
+> [!IMPORTANT]
+> スタイルファイル冒頭の、ドメイン名の変数を書き換えてください。
+> 詳しくは[導入ガイド](./docs/installation.md#4-導入後に必ずやることemailドメインの書き換え)を参照。
+
 2. プリアンブルに `\usepackage{report-cover}` コマンドを記入し、スタイルファイルを読み込む。
 3. [コマンド一覧](#コマンド一覧)セクションより、`document` 環境内でコマンドに各値を与える。
 4. `\makecover` コマンドを用いて表紙を出力。
@@ -37,9 +39,9 @@
 
 |                ドキュメント                |                                内容                                 |
 | :----------------------------------------: | :-----------------------------------------------------------------: |
-| [はじめてのTeX](./docs/getting-started.md) |      $\TeX$ が初めての方向け。Overleaf で最初の表紙を出すまで       |
+| [はじめてのTeX](./docs/getting-started.md) |      TeX が初めての方向け。Overleaf で最初の表紙を出すまで       |
 |    [導入ガイド](./docs/installation.md)    |   `.sty` の配置方法・ドメイン名の書き換え・更新・アンインストール   |
-|  [エンジン別の注意点](./docs/engines.md)   | $\text{Lua}\LaTeX$・$\text{up}\LaTeX$・$\text{Xe}\LaTeX$ ごとのクラス・オプション・コンパイル方法 |
+|  [エンジン別の注意点](./docs/engines.md)   | LuaLaTeX・upLaTeX・XeLaTeX ごとのクラス・オプション・コンパイル方法 |
 |    [コマンド補完](./docs/completion.md)    |       VS Code・Neovim で、引数の説明を補完候補に表示する設定        |
 
 ### コマンド一覧
@@ -127,7 +129,7 @@
 ### 実験題目名が長くても自動でフォントサイズを調整
 
 実験題目名が長い場合、指定の枠から文字がはみ出さないよう、自動的にフォントサイズが縮小されます。
-文字数に応じて3段階 (通常・14pt・11pt) に切り替わり、$\text{Lua}\LaTeX$・$\text{up}\LaTeX$・$\text{Xe}\LaTeX$の3エンジンで常に同じ表示になります。
+文字数に応じて3段階 (通常・14pt・11pt) に切り替わり、LuaLaTeX・upLaTeX・XeLaTeXの3エンジンで常に同じ表示になります。
 
 ### 本文と表紙が完全に独立
 
@@ -148,9 +150,9 @@
 VS Code や Neovim では、補完候補に各コマンドの引数の説明が表示されます。
 導入方法は[コマンド補完](./docs/completion.md)を参照してください。
 
-### $\text{Lua}\LaTeX$ / $\text{up}\LaTeX$ / $\text{Xe}\LaTeX$ に対応
+### LuaLaTeX / upLaTeX / XeLaTeX に対応
 
-主要な日本語 $\TeX$ エンジン3種に対応しています。
+主要な日本語TeXエンジン3種に対応しています。
 
 その他技術的なこだわりは、以下のZennにて解説しています！
 
