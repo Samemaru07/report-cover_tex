@@ -55,7 +55,7 @@ lualatex main.tex
 ### プリアンブル
 
 ```tex
-\documentclass[a4paper, 11pt, nomag]{jsreport}
+\documentclass[a4paper, 11pt, nomag]{jsarticle}
 \usepackage{report-cover}
 
 \geometry{top=25mm, bottom=25mm, left=25mm, right=25mm}
@@ -94,7 +94,7 @@ LaTeX Font Warning: Size substitutions with differences up to 0.40002pt have occ
 ### プリアンブル
 
 ```tex
-\documentclass[xelatex, a4paper, 11pt, nomag, ja=standard]{bxjsreport}
+\documentclass[xelatex, a4paper, 11pt, nomag, ja=standard]{bxjsarticle}
 \usepackage{report-cover}
 
 \geometry{reset, top=25mm, bottom=25mm, left=25mm, right=25mm}

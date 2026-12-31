@@ -121,7 +121,7 @@
 現在のバージョンは、プリアンブルに`\listfiles`を書いてコンパイルすると確認できます。
 
 ```tex
-\documentclass[a4paper,12pt]{ltjsreport}
+\documentclass[a4paper,12pt]{ltjsarticle}
 \listfiles
 \usepackage{report-cover}
 ```

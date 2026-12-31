@@ -72,7 +72,7 @@
 
 ```tex
 % LuaLaTeX です
-\documentclass[a4paper,12pt]{ltjsreport}
+\documentclass[a4paper,12pt]{ltjsarticle}
 \usepackage{report-cover}
 
 % 表紙以降のスタイル
