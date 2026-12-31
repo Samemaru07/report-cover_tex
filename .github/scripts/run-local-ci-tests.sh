@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
-output_root="/tmp/report-cover-pdfs"
+output_root="$repo_root/artifacts/local-ci-tests"
 
 for command_name in lualatex uplatex dvipdfmx xelatex; do
     if ! command -v "$command_name" >/dev/null 2>&1; then
