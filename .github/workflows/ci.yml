@@ -26,15 +26,19 @@ jobs:
                       collection-luatex
                       collection-langjapanese
             - name: "Compile LuaLaTeX"
-              run: "lualatex -interaction=nonstopmode -halt-on-error .github/test_lualatex.tex"
+              run: |
+                  mkdir -p artifacts-lualatex
+                  cd artifacts-lualatex
+                  export TEXINPUTS="$GITHUB_WORKSPACE//:${TEXINPUTS:+$TEXINPUTS:}"
+                  lualatex -interaction=nonstopmode -halt-on-error "$GITHUB_WORKSPACE/.github/test_lualatex.tex"
             - name: "Upload Artifacts"
               if: always()
               uses: "actions/upload-artifact@v6"
               with:
                   name: "artifacts-lualatex"
                   path: |
-                      test_lualatex.pdf
-                      test_lualatex.log
+                      artifacts-lualatex/test_lualatex.pdf
+                      artifacts-lualatex/test_lualatex.log
 
     # upLaTeX
     test-uplatex:
@@ -51,7 +55,10 @@ jobs:
                       collection-langjapanese
             - name: "Compile upLaTeX"
               run: |
-                  uplatex -interaction=nonstopmode -halt-on-error .github/test_uplatex.tex
+                  mkdir -p artifacts-uplatex
+                  cd artifacts-uplatex
+                  export TEXINPUTS="$GITHUB_WORKSPACE//:${TEXINPUTS:+$TEXINPUTS:}"
+                  uplatex -interaction=nonstopmode -halt-on-error "$GITHUB_WORKSPACE/.github/test_uplatex.tex"
                   dvipdfmx test_uplatex.dvi
             - name: "Upload Artifacts"
               if: always()
@@ -59,8 +66,8 @@ jobs:
               with:
                   name: "artifacts-uplatex"
                   path: |
-                      test_uplatex.pdf
-                      test_uplatex.log
+                      artifacts-uplatex/test_uplatex.pdf
+                      artifacts-uplatex/test_uplatex.log
 
     # XeLaTeX
     test-xelatex:
@@ -77,12 +84,16 @@ jobs:
                       collection-xetex
                       collection-langjapanese
             - name: "Compile XeLaTeX"
-              run: "xelatex -interaction=nonstopmode -halt-on-error .github/test_xelatex.tex"
+              run: |
+                  mkdir -p artifacts-xelatex
+                  cd artifacts-xelatex
+                  export TEXINPUTS="$GITHUB_WORKSPACE//:${TEXINPUTS:+$TEXINPUTS:}"
+                  xelatex -interaction=nonstopmode -halt-on-error "$GITHUB_WORKSPACE/.github/test_xelatex.tex"
             - name: "Upload Artifacts"
               if: always()
               uses: "actions/upload-artifact@v6"
               with:
                   name: "artifacts-xelatex"
                   path: |
-                      test_xelatex.pdf
-                      test_xelatex.log
+                      artifacts-xelatex/test_xelatex.pdf
+                      artifacts-xelatex/test_xelatex.log
