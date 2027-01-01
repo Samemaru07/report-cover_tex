@@ -33,22 +33,48 @@ run() {
 
 cd "$repo_root"
 
-run "LuaLaTeX" "$output_dir/lualatex-console.log" \
-    lualatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_lualatex.tex
-run "upLaTeX" "$output_dir/uplatex-console.log" \
-    uplatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_uplatex.tex
-run "dvipdfmx" "$output_dir/dvipdfmx-console.log" \
-    dvipdfmx -o "$output_dir/test_uplatex.pdf" "$output_dir/test_uplatex.dvi"
-run "XeLaTeX" "$output_dir/xelatex-console.log" \
-    xelatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_xelatex.tex
+failed=0
+
+if run "LuaLaTeX" "$output_dir/lualatex-console.log" \
+    lualatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_lualatex.tex; then
+    :
+else
+    failed=1
+fi
+
+if run "upLaTeX" "$output_dir/uplatex-console.log" \
+    uplatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_uplatex.tex; then
+    if run "dvipdfmx" "$output_dir/dvipdfmx-console.log" \
+        dvipdfmx -o "$output_dir/test_uplatex.pdf" "$output_dir/test_uplatex.dvi"; then
+        :
+    else
+        failed=1
+    fi
+else
+    failed=1
+    printf 'スキップ: upLaTeXが失敗したため、dvipdfmxを実行できません。\n' >&2
+fi
+
+if run "XeLaTeX" "$output_dir/xelatex-console.log" \
+    xelatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_xelatex.tex; then
+    :
+else
+    failed=1
+fi
 
 for pdf_name in test_lualatex.pdf test_uplatex.pdf test_xelatex.pdf; do
     pdf_path="$output_dir/$pdf_name"
     if [[ ! -s "$pdf_path" ]]; then
         printf 'PDFが生成されないか空です: %s\n' "$pdf_path" >&2
-        exit 1
+        failed=1
+    else
+        printf 'PDF: %s\n' "$pdf_path"
     fi
-    printf 'PDF: %s\n' "$pdf_path"
 done
 
 printf 'ログとPDFの出力先: %s\n' "$output_dir"
+
+if ((failed)); then
+    printf '1つ以上のエンジンでコンパイルに失敗しました。\n' >&2
+    exit 1
+fi
