@@ -31,21 +31,23 @@ run() {
     fi
 }
 
-cd "$repo_root"
+# 出力先を作業ディレクトリにすることで、TikZのページ位置指定を正しく処理する。
+cd "$output_dir"
+export TEXINPUTS="$repo_root//:${TEXINPUTS:+$TEXINPUTS:}"
 
 failed=0
 
 if run "LuaLaTeX" "$output_dir/lualatex-console.log" \
-    lualatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_lualatex.tex; then
+    lualatex -interaction=nonstopmode -halt-on-error "$repo_root/.github/test_lualatex.tex"; then
     :
 else
     failed=1
 fi
 
 if run "upLaTeX" "$output_dir/uplatex-console.log" \
-    uplatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_uplatex.tex; then
+    uplatex -interaction=nonstopmode -halt-on-error "$repo_root/.github/test_uplatex.tex"; then
     if run "dvipdfmx" "$output_dir/dvipdfmx-console.log" \
-        dvipdfmx -o "$output_dir/test_uplatex.pdf" "$output_dir/test_uplatex.dvi"; then
+        dvipdfmx -o test_uplatex.pdf test_uplatex.dvi; then
         :
     else
         failed=1
@@ -56,7 +58,7 @@ else
 fi
 
 if run "XeLaTeX" "$output_dir/xelatex-console.log" \
-    xelatex "-output-directory=$output_dir" -interaction=nonstopmode -halt-on-error .github/test_xelatex.tex; then
+    xelatex -interaction=nonstopmode -halt-on-error "$repo_root/.github/test_xelatex.tex"; then
     :
 else
     failed=1
