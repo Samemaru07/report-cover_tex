@@ -28,6 +28,7 @@ jobs:
             - name: "Compile LuaLaTeX"
               run: "lualatex -interaction=nonstopmode -halt-on-error .github/test_lualatex.tex"
             - name: "Upload Artifacts"
+              if: always()
               uses: "actions/upload-artifact@v6"
               with:
                   name: "artifacts-lualatex"
@@ -53,6 +54,7 @@ jobs:
                   uplatex -interaction=nonstopmode -halt-on-error .github/test_uplatex.tex
                   dvipdfmx test_uplatex.dvi
             - name: "Upload Artifacts"
+              if: always()
               uses: "actions/upload-artifact@v6"
               with:
                   name: "artifacts-uplatex"
@@ -77,6 +79,7 @@ jobs:
             - name: "Compile XeLaTeX"
               run: "xelatex -interaction=nonstopmode -halt-on-error .github/test_xelatex.tex"
             - name: "Upload Artifacts"
+              if: always()
               uses: "actions/upload-artifact@v6"
               with:
                   name: "artifacts-xelatex"

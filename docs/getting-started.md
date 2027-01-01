@@ -21,7 +21,7 @@ Wordとの違いは次のとおりです。
 ここで、重要キーワードを抑えておきましょう。
 
 - **ドキュメントクラス**：「どんな種類の文書を作るか」を決めるための設計図。
-  実験レポートなら、基本的に `ltjsarticle` （節・項・目）で十分かと。
+  実験レポートなら、基本的に `ltjsarticle`（`\section`・`\subsection`・`\subsubsection`）で十分です。
 - **コマンド**：LaTeX が「今、何を書いている状態か」を区別する内部ルールのこと。
   例：節の見出しは `section`コマンド（`\section{<節名>}`）
 - **プリアンブル**：本文を書く前の余白等の設定を記述するブロックを、**プリアンブル** と呼びます。
@@ -65,7 +65,7 @@ Wordとの違いは次のとおりです。
 
 ```tex
 % LuaLaTeX です
-\documentclass[a4paper,12pt]{ltjsreport}
+\documentclass[a4paper,12pt]{ltjsarticle}
 \usepackage{report-cover}
 
 % 表紙以降のスタイル
@@ -110,11 +110,11 @@ Wordとの違いは次のとおりです。
 ```tex
 \makecover
 
-\chapter{目的}
+\section{目的}
 本実験の目的は、オームの法則を確認することである。
 
-\chapter{原理}
-\section{オームの法則}
+\section{原理}
+\subsection{オームの法則}
 電圧$V$、電流$I$、抵抗$R$の間には、式\ref{eq:ohm}の関係がある。
 
 \begin{equation}
@@ -122,7 +122,7 @@ Wordとの違いは次のとおりです。
     \label{eq:ohm}
 \end{equation}
 
-\chapter{方法}
+\section{方法}
 実験装置の構成を図\ref{fig:setup}に示す。
 
 \begin{figure}[htbp]
@@ -132,7 +132,7 @@ Wordとの違いは次のとおりです。
     \label{fig:setup}
 \end{figure}
 
-\chapter{結果}
+\section{結果}
 測定結果を表\ref{tab:result}に示す。
 
 \begin{table}[htbp]
@@ -147,7 +147,7 @@ Wordとの違いは次のとおりです。
     \end{tabular}
 \end{table}
 
-\chapter{考察}
+\section{考察}
 結果は、文献\cite{ohm}の記述と一致した。
 
 \begin{thebibliography}{9}
@@ -166,7 +166,7 @@ Wordとの違いは次のとおりです。
 
 |   やりたいこと   |                     書き方                     |
 | :--------------: | :--------------------------------------------: |
-|    章・節・項    |  `\chapter{}`、`\section{}`、`\subsection{}`   |
+|    節・項・目    |  `\section{}`、`\subsection{}`、`\subsubsection{}`   |
 |    文中の数式    |                   `$V = IR$`                   |
 |   独立した数式   |                `equation` 環境                 |
 |     図の挿入     |      `figure` 環境と `\includegraphics{}`      |
